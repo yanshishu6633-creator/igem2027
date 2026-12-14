@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team | iGEM Wiki</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+</head>
+<body class="inner">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-primary/90 backdrop-blur-md border-b border-accent/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 cursor-pointer group">
+                    <span class="text-2xl font-bold tracking-widest text-white group-hover:text-accent transition-colors">
+                        StarX
+                    </span>
+                </a>
+
+                <!-- 桌面菜单 -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link">Home</a>
+                        
+                        <!-- Project 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="project.html" class="nav-link flex items-center gap-1">Project <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="project.html#description" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Description</a>
+                                <a href="project.html#engineering" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Engineering</a>
+                                <a href="project.html#safety" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Safety</a>
+                            </div>
+                        </div>
+
+                        <!-- Wetlab 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="wetlab.html" class="nav-link flex items-center gap-1">Wetlab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="wetlab.html#experiments" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Experiments</a>
+                                <a href="wetlab.html#results" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Results</a>
+                                <a href="wetlab.html#parts" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Parts</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-container">
+                            <a href="drylab.html" class="nav-link">Dry Lab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="drylab.html#model">Model</a>
+                                <a href="drylab.html#software">Software</a>
+                            </div>
+                        </div>
+                        <!-- Human Practices 页面 -->
+                        <div class="dropdown-container">
+                            <a href="hp.html" class="nav-link">Human Practices <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="hp.html#engagement">Stakeholder Engagement</a>
+                                <a href="hp.html#values">Community Values</a>
+                                <a href="hp.html#ethics">Ethics</a>
+                                <a href="hp.html#sustainability">Sustainability and Education</a>
+                            </div>
+                        </div>
+
+                        <!-- Team 下拉菜单（当前页面高亮） -->
+                        <div class="relative group dropdown-container">
+                            <a href="team.html" class="nav-link flex items-center gap-1 text-accent" aria-current="page">Team <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="#members" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Members</a>
+                                <a href="#timeline" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Timeline</a>
+                                <a href="#attributions" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Attributions</a>
+                                <a href="#organization" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Organization</a>
+                            </div>
+                        </div>
+
+                        <!-- Award 页面 -->
+                        <a href="award.html" class="nav-link">Awards</a>
+                    </div>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-primary-light">
+                        <span class="hamburger" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-b border-accent/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent">Home</a>
+                <a href="project.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Project</a>
+                <a href="wetlab.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Wetlab</a>
+                <details class="mobile-lab">
+                    <summary>Dry Lab</summary>
+                    <a href="drylab.html#model">Model</a>
+                    <a href="drylab.html#software">Software</a>
+                </details>
+                <details class="mobile-lab">
+                    <summary>Human Practices</summary>
+                    <a href="hp.html#engagement">Stakeholder Engagement</a>
+                    <a href="hp.html#values">Community Values</a>
+                    <a href="hp.html#ethics">Ethics</a>
+                    <a href="hp.html#sustainability">Sustainability and Education</a>
+                </details>
+                <a href="#members" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Team Members</a>
+                <a href="#organization" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Organization</a>
+                <a href="award.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Awards</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="hero panel">
+        <div class="hero-inner">
+            <div><h1>Team</h1><p>The team behind the programmable RNA condensates project.</p><div class="actions"><a class="paper-button" href="#members" aria-label="Members">Members</a><a class="paper-button" href="#timeline" aria-label="Timeline">Timeline</a><a class="paper-button" href="#organization" aria-label="Organization">Organization</a><a class="paper-button" href="#attributions" aria-label="Attributions">Attributions</a></div></div>
+            <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/team-cover.webp"><img src="assets/images/ink/team-cover.webp" width="714" height="533" alt="Concept illustration of a student research team collaborating in a laboratory." loading="eager"></a>
+                    <figcaption>Concept illustration of a student research team collaborating in a laboratory.</figcaption>
+                </figure>
+        </div>
+    </header>
+        
+        <section class="panel spread" id="organization">
+            <div class="wrap pair">
+                <div><h2>Organization</h2><p>Team structure and responsibilities are pending.</p></div>
+                <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/organization.webp"><img src="assets/images/ink/organization.webp" width="714" height="533" alt="Ink illustration of research materials grouped around a shared workspace." loading="lazy"></a>
+                    <figcaption>Ink illustration of research materials grouped around a shared workspace.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="panel spread" id="members">
+            <div class="wrap">
+                <h2>Members</h2>
+                <div class="member-group">
+                    <h3>Wet Lab</h3>
+                    <ul class="member-grid">
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Cao Zeqi</h4>
+                                <p>Biomedical Engineering</p>
+                                <p class="member-label">Wet Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Fang Xinling</h4>
+                                <p>Biological Sciences</p>
+                                <p class="member-label">Wet Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Huang Kangyuan</h4>
+                                <p>Materials Science</p>
+                                <p class="member-label">Wet Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Zhou Chenyu</h4>
+                                <p>Biological Sciences</p>
+                                <p class="member-label">Wet Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Yuan Ziyu</h4>
+                                <p>Biological Sciences</p>
+                                <p class="member-label">Wet Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Li Aishan</h4>
+                                <p>Pharmacy</p>
+                                <p class="member-label">Wet Lab</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="member-group">
+                    <h3>Dry Lab</h3>
+                    <ul class="member-grid">
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Fan YuRuoYa</h4>
+                                <p>Bioinformatics</p>
+                                <p class="member-label">Dry Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Zhu Yi</h4>
+                                <p>Bioinformatics</p>
+                                <p class="member-label">Dry Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Deng Yingyao</h4>
+                                <p>Bioinformatics</p>
+                                <p class="member-label">Dry Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Li Peize</h4>
+                                <p>Applied Mathematics</p>
+                                <p class="member-label">Dry Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Zhang Yujia</h4>
+                                <p>Bioinformatics</p>
+                                <p class="member-label">Dry Lab</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Xie Menghan</h4>
+                                <p>Artificial Intelligence</p>
+                                <p class="member-label">Dry Lab</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="member-group">
+                    <h3>Human Practices</h3>
+                    <ul class="member-grid">
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Chen Jiaming</h4>
+                                <p>Applied Mathematics</p>
+                                <p class="member-label">Human Practices</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Wu Yueren</h4>
+                                <p>Pharmacy</p>
+                                <p class="member-label">Human Practices</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Xu Chenqi</h4>
+                                <p>Applied Mathematics</p>
+                                <p class="member-label">Human Practices</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Zhang Xiwen</h4>
+                                <p>Biological Sciences</p>
+                                <p class="member-label">Human Practices</p>
+                            </div>
+                        </li>
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Lv Guanlin</h4>
+                                <p>Bioinformatics</p>
+                                <p class="member-label">Human Practices</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="member-group">
+                    <h3>Wiki</h3>
+                    <ul class="member-grid">
+                        <li class="member-card">
+                            <div class="member-photo" aria-hidden="true"></div>
+                            <div class="member-info">
+                                <h4>Shi Yueran</h4>
+                                <p>Information and Computing Science</p>
+                                <p class="member-label">Wiki</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="panel spread" id="timeline">
+            <div class="wrap pair">
+                <div><h2>Timeline</h2><p>The proposal outlines three engineering cycles, from assembly and characterization to application validation.</p></div>
+                <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/timeline.webp"><img src="assets/images/ink/timeline.webp" width="714" height="533" alt="Ink illustration of a winding research timeline." loading="lazy"></a>
+                    <figcaption>Ink illustration of a winding research timeline.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="panel spread" id="attributions">
+            <div class="wrap pair">
+                <div><h2>Attributions</h2><p>Individual contributions and acknowledgments are pending.</p></div>
+                <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/attributions.webp"><img src="assets/images/ink/attributions.webp" width="714" height="533" alt="Ink illustration of hands sharing research pages." loading="lazy"></a>
+                    <figcaption>Ink illustration of hands sharing research pages.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+    <footer><div class="wrap footer-grid">
+        <div><h2>Programmable RNA Condensates</h2><p>iGEM project Wiki</p></div>
+        <div><h2>Explore</h2><div class="footer-links">
+            <a href="project.html" aria-label="Project">Project</a>
+            <a href="wetlab.html" aria-label="Wetlab">Wetlab</a>
+            <a href="hp.html" aria-label="Human Practices">Human Practices</a>
+            <a href="team.html" aria-label="Team">Team</a>
+        </div></div>
+        <div><h2>Project status</h2><p>Proposal stage</p></div>
+    </div><p class="wrap colophon">iGEM Wiki</p></footer>
+    <dialog class="figure-dialog" aria-label="Expanded figure">
+        <form method="dialog"><button type="submit" aria-label="Close expanded figure" autofocus>×</button></form>
+        <img alt="">
+        <p></p>
+    </dialog>
+</body>
+</html>

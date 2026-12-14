@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wetlab | iGEM Wiki</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+</head>
+<body class="inner">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-primary/90 backdrop-blur-md border-b border-accent/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 cursor-pointer group">
+                    <span class="text-2xl font-bold tracking-widest text-white group-hover:text-accent transition-colors">
+                        StarX
+                    </span>
+                </a>
+
+                <!-- 桌面菜单 -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link">Home</a>
+                        
+                        <!-- Project 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="project.html" class="nav-link flex items-center gap-1">Project <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="project.html#description" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Description</a>
+                                <a href="project.html#engineering" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Engineering</a>
+                                <a href="project.html#safety" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Safety</a>
+                            </div>
+                        </div>
+
+                        <!-- Wetlab 下拉菜单（当前页面高亮） -->
+                        <div class="relative group dropdown-container">
+                            <a href="wetlab.html" class="nav-link flex items-center gap-1 text-accent" aria-current="page">Wetlab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="#experiments" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Experiments</a>
+                                <a href="#results" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Results</a>
+                                <a href="#parts" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Parts</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-container">
+                            <a href="drylab.html" class="nav-link">Dry Lab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="drylab.html#model">Model</a>
+                                <a href="drylab.html#software">Software</a>
+                            </div>
+                        </div>
+                        <!-- Human Practices 页面 -->
+                        <div class="dropdown-container">
+                            <a href="hp.html" class="nav-link">Human Practices <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="hp.html#engagement">Stakeholder Engagement</a>
+                                <a href="hp.html#values">Community Values</a>
+                                <a href="hp.html#ethics">Ethics</a>
+                                <a href="hp.html#sustainability">Sustainability and Education</a>
+                            </div>
+                        </div>
+
+                        <!-- Team 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="team.html#members" class="nav-link flex items-center gap-1">Team <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="team.html#members" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Members</a>
+                                <a href="team.html#timeline" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Timeline</a>
+                                <a href="team.html#attributions" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Attributions</a>
+                            </div>
+                        </div>
+
+                        <!-- Award 页面 -->
+                        <a href="award.html" class="nav-link">Awards</a>
+                    </div>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-primary-light">
+                        <span class="hamburger" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-b border-accent/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent">Home</a>
+                <a href="project.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Project</a>
+                <a href="#experiments" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Experiments</a>
+                <a href="#results" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Results</a>
+                <details class="mobile-lab">
+                    <summary>Dry Lab</summary>
+                    <a href="drylab.html#model">Model</a>
+                    <a href="drylab.html#software">Software</a>
+                </details>
+                <details class="mobile-lab">
+                    <summary>Human Practices</summary>
+                    <a href="hp.html#engagement">Stakeholder Engagement</a>
+                    <a href="hp.html#values">Community Values</a>
+                    <a href="hp.html#ethics">Ethics</a>
+                    <a href="hp.html#sustainability">Sustainability and Education</a>
+                </details>
+                <a href="team.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Team</a>
+                <a href="award.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Awards</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="hero panel">
+        <div class="hero-inner">
+            <div><h1>Wetlab</h1><p>Experimental plans for condensate assembly, function, and application validation.</p><div class="actions"><a class="paper-button" href="#experiments" aria-label="Experiments">Experiments</a><a class="paper-button" href="#results" aria-label="Results">Results</a><a class="paper-button" href="#parts" aria-label="Parts">Parts</a></div></div>
+            <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/wetlab-cover.webp"><img src="assets/images/ink/wetlab-cover.webp" width="714" height="533" alt="Ink still life of a microscope, culture dish, and laboratory glassware." loading="eager"></a>
+                    <figcaption>Ink still life of a microscope, culture dish, and laboratory glassware.</figcaption>
+                </figure>
+        </div>
+    </header>
+        
+        <section class="panel spread" id="experiments">
+<div class="wrap proposal-copy"><h2>Experiments</h2>
+<h3 class="cycle-heading"><span class="cycle-number">Cycle 1</span><span>Condensate Construction</span></h3>
+<p>coli</p>
+<h4 class="experiment-step"><span>4.1.1</span> Design</h4>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-10-1.png"><img src="assets/images/proposal/page-10-1.png" alt="Predicted RNA secondary structure, reproduced in the proposal from Fabrini et al. (2024), Nature Nanotechnology." loading="lazy"></a><figcaption>Predicted RNA secondary structure, reproduced in the proposal from Fabrini et al. (2024), Nature Nanotechnology.</figcaption></figure>
+<p>This cycle aims to establish aptamer-integrated RNA nanostars that assemble into approximately spherical condensates in E. coli and characterize their formation over time based on different requirements. Candidate aptamers will be selected for target molecules of interest, considering available binding evidence and compatibility with the scaffold.</p>
+<p>Model 1 and 2 will guide the joint design of RNA sequences, multi-arm structures, kissing-loop (KL) motifs, and aptamer placement.</p>
+<p>Building on this design framework, We tend to use Ribocentre-Aptamer to screening suitable aptamer and oxRNA to inspect the 3D spatial arrangement of the aptamers and check for issues such as steric clashes, while using NUPACK to check for unintended base-pairing between aptamers or between aptamers and kissing loops that could distort the folded conformation. We prepare to screen for strong binding sensitivity using factors such as the dissociation constant,dissociation rate and association rate , while assessing the likelihood of presence or application in E. coli by examining aptamer source preferences (such as natural origin) and 5&#x27; end features.</p>
+<p>After identify the cargo, its approximate dimensions, and an aptamer with demonstrated binding to it. NUPACK could be to investigate secondary structures, base pairing and unintended interactions of nanostar RNA. Then use ViennaRNA to examine predicted secondary structures and folding energies. At last the 3D model would be examine using ChimeraX, focusing on its are geometry, aptamer exposure, possible clashes and the overall shape. Figure of predicted secondary structures of RNA from Fabrini et al. (2024), Nature Nanotechnology ― Co-transcriptional production of programmable RNA condensates and synthetic organelles. by ViennaRNA</p>
+<p>Moreover, the quantity and size of the condenstates would be controlled by the intensity of transcription of the plasmid.</p>
+<p>Figure showcasing translation duration effect on the formation of condenstates Particular attention will be given to preserving the intended nanostar and aptamer folds while minimizing unintended base pairing between these regions. A small set of candidate designs will be compared in Wet 1, and an inducible expression system will provide a defined starting point for monitoring intracellular assembly.</p>
+<p>A Pepper aptamer will also be incorporated as a fuorescent reporter, allowing the expressed RNA nanostars to be visualized using the fluorogenic dye HBC620. Its placement will be considered alongside the target-binding aptamer to minimize interference with scaffold folding and assembly.</p>
+<p>Following induction, condensate formation will be monitored at different time points to quantify the relationship between RNA expression duration and condensate number and size. Fluorescence imaging will be used to monitor the formation and intracellular distribution of Pepper-labelled RNA assemblies. This will help characterize the assembly dynamics of RNA nanostars and assess whether condensate formation can be controlled by regulating expression duration.</p>
+<h4 class="experiment-step"><span>4.1.2</span> Build</h4>
+<p>DNA sequences encoding the Model 1-selected designs will be synthesized and cloned into a pET backbone downstream of the T7 promoter/lac operator and upstream of the T7 terminator.The expression constructs will include the RNA nanostar scaffold, the selected target-binding aptamer where applicable, and the Pepper aptamer as fluorescent.</p>
+<p>Corresponding aptamer-free scaffolds and KL-disrupted variants will be constructed to assess the effects of aptamer integration and the contribution of the designed assembly interactions. To maintain comparable fluorescence detection across constructs, the Pepper reporter aptamer will be retained in the corresponding control designs.</p>
+<p>Recombinant plasmids will be screened by colony PCR and verified by sequencing, with particular attention to the aptamer sequences, KL motifs, and assembly junctions. Sequence-verified plasmids will be transformed into E. coli BL21(DE3), and verified strains will be preserved as glycerol stocks. Figure X. Plasmid map of the pET23a-based RNA nanostar expression vector (3,739 bp).</p>
+<p>The RNA nanostar sequence is positioned between the T7 promoter and T7 terminator, enabling inducible transcription in E. coli BL21(DE3). The vector contains an ampicillin resistance gene (AmpR) for selection and an origin of replication (ori) for plasmid maintenance.The Pepper aptamer sequence is included in the RNA expression cassette, whereas the HBC620 dye is not encoded by the plasmid and will be supplied during fluorescence detection.</p>
+<h4 class="experiment-step"><span>4.1.3</span> Test</h4>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-10-2.png"><img src="assets/images/proposal/page-10-2.png" alt="Example microscopy time series of condensate formation shown in the proposal." loading="lazy"></a><figcaption>Example microscopy time series of condensate formation shown in the proposal.</figcaption></figure>
+<p>Following IPTG induction, HBC620 dye will be used to label Pepper aptamer-containing RNA nanostars for fluorescence detection. Confocal microscopy at defined time points will monitor intracellular assembly formation and target recruitment, where applicable. Image analysis will quantify the mean number of assemblies per cell, the proportion of cells containing assemblies, and their apparent size, morphology, fluorescence intensity and spatial distribution. Where condensates are formed, their diameter distribution and total volume relative to the synthetic-cell volume will also be assessed. Cargo recruitment will be evaluated using the cargo partition coefficient, while cargo mobility and retained biological activity will be examined to determine whether captured molecules remain functional. Comparisons with aptamer-free scaffolds and KL-disrupted controls will distinguish aptamer-related effects from KL-dependent assembly and nonspecific RNA accumulation. Finally, OD₆₀₀-based growth curves will measure the host&#x27;s growth rate and final culture density, while synthetic-cell functional output, where measurable, will help assess the overall effects of condensate formation on system performance.</p>
+<h4 class="experiment-step"><span>4.1.4</span> Learn</h4>
+<p>Time-course data will identify when localized assemblies first become detectable and how their number and prevalence change following induction. RNA expression measurements will be analyzed alongside fluorescence-based assembly measurements to determine whether changes in RNA expression are associated with changes in assembly number and apparent size. Together with control comparisons and growth measurements, these results will be fed back to Model 1 to guide revisions to aptamer placement, nanostar structure, and KL motifs. Constructs showing reproducible assembly with limited effects on host growth will be selected, together with suitable induction times, for subsequent cycles. Candidate sequences, design features, and experimental observations will be recorded in the design library. Functional aptamer binding and target enrichment will be evaluated in Cycle 2 rather than inferred from assembly alone.</p>
+<h3 class="cycle-heading"><span class="cycle-number">Cycle 2</span><span>Stability, Enrichment, and Local Environment</span></h3>
+<p>Enrichment, and Microenvironment</p>
+<h4 class="experiment-step"><span>4.2.1</span> Design</h4>
+<p>Building on Cycle 1, where we analyzed aptamer binding and established conditions for spherical RNA condensate formation, we next investigated whether these condensates could persist long enough in E.scherichia coli to support downstream reactions while reaching as large a multimer size as possible. Specifically, we aimed to optimize RNA multimer stability and size while exploring whether selective protein recruitment could establish a distinct local physicochemical microenvironment within the condensates to support downstream biochemical reactions.</p>
+<p>Achieving these goals requires examining how RNA sequence, secondary structure, and assembly scale influence intracellular degradation, as well as whether the recruitment of functional proteins could modulate the local environment within the condensates.</p>
+<p><strong>Model 3:</strong> Condensate functionality depends on how efficiently scaffolded aptamers recruit target molecules and promote productive encounters among reactants. We therefore formulated Model 3 around random-walk diffusion and encounter probability, incorporating aptamer capture radius and dwell time, RNA scaffold geometry and composition, and target reaction stoichiometry. To balance physical accuracy against computational cost before experimental inputs were finalized, Model 3 also compared whole-cell diffusion modeling with a simplified internal condensate model bounded by a reflective outer wall. Through this comparison, we aimed to identify an appropriate simulation framework for evaluating molecular enrichment and reactant encounters within a finite condensate operating window.</p>
+<p>FigureX: Spatial Effects of Aptamer-Mediated Recruitment</p>
+<p><strong>Wet 2:</strong> Beyond passive enrichment, we tested whether artificial condensates can establish a distinct local pH microenvironment in E. coli. We recruited pH-modulating enzymes into condensates via specific aptamer‒protein interactions and supplied substrates to drive localized reactions whose products raise or lower local pH, creating an alkaline or acidic microenvironment. Ratiometric pHluorin reporters, compared between condensate-associated and cytoplasmic pools, then detected whether this activity produced a measurable pH shift.</p>
+<p><strong>Wet 3:</strong> For protein capture, we defined two readouts―the steady-state partition coefficient K_p (condensate versus cytoplasmic fluorescence) and the apparent capture rate constant k from single-exponential saturation―and varied aptamer copy number, affinity, and condensate density one factor at a time, so that changes in K_p and k could be assigned to binding thermodynamics versus diffusive entry.</p>
+<p><strong>Model 4:</strong> However, efficient molecular recruitment alone does not guarantee a functional condensate. The condensate must also remain structurally and functionally intact long enough for the intended biochemical reactions to occur.</p>
+<p>We therefore designed Model 4 to investigate how RNA sequence, secondary structure, and assembly scale jointly influence intracellular degradation. By learning sequence features associated with degradation. As illustrated in Figure X, we proposed a RiNALMo-based prediction framework that combines a pretrained RNA encoder with a supervised regression head to predict sequence-level RNA half-lives. These predictions are further integrated with structural analysis and multimer-size modeling to estimate condensate lifetimes across different multimer sizes while preserving essential assembly and aptamer motifs.</p>
+<p>FigureX: Proposed Architecture of the RiNALMo-based RNA Half-Life Prediction Model</p>
+<p>The predicted lifetimes provide temporal constraints for Model 3, allowing us to evaluate whether sufficient molecular enrichment and productive reactant encounters can be achieved within the available operating window. Together, the two models support the selection of condensate designs that balance assembly size, molecular recruitment efficiency, and intracellular persistence.</p>
+<p><strong>Wet 4:</strong> In parallel, we designed an in vivo condensate half-life assay under transcriptional shut-off to compare a base scaffold, a terminally capped variant, and an extended-duplex variant with a higher melting temperature. This half-life measurement sets the upper time window for downstream protein production; protein yield itself is not evaluated in this cycle.</p>
+<h4 class="experiment-step"><span>4.2.2</span> Build</h4>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-16-2.png"><img src="assets/images/proposal/page-16-2.png" alt="Plasmid map for the condensate-associated ratiometric pHluorin reporter." loading="lazy"></a><figcaption>Plasmid map for the condensate-associated ratiometric pHluorin reporter.</figcaption></figure>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-16-1.png"><img src="assets/images/proposal/page-16-1.png" alt="Expression cassette for the condensate-associated ratiometric pHluorin reporter." loading="lazy"></a><figcaption>Expression cassette for the condensate-associated ratiometric pHluorin reporter.</figcaption></figure>
+<p>To support computational screening and simulation, we developed Model 3 and Model 4. Model 3 simulates stochastic particle transport and multi-reactant encounters across sampled aptamer, scaffold, and stoichiometry parameters under both whole-E. coli and reflective-boundary domain formulations. Model 4 combines a machine learning model trained on condition-matched sequence‒degradation data with RNA structure prediction, molecular dynamics verification of preserved folds and interactions, and a sequence-and-size model predicting RNA degradation curves and multimer lifetimes.</p>
+<p><strong>Wet 2 and 3:</strong> We designed a two-stage orthogonal induction strategy to separate condensate formation from target protein supply in time so that steady-state partition efficiency and apparent capture rate could be measured across variations in aptamer copy number, binding affinity, and condensate density.</p>
+<p>Figure X. Expression cassette (top) and plasmid map (bottom) of ratiometric pHluorin-His₆ _pET21a (6,143 bp). The construct is designed for T7-driven expression of ratiometric pHluorin with a C-terminal His₆ tag in E. coli for intracellular pH measurement.</p>
+<p>For local microenvironment characterization, we will design aptamer-integrated RNA nanostar scaffolds and expression constructs encoding candidate pH-modulating enzymes to facilitate enzyme recruitment into condensates. Corresponding substrate-supply conditions were established to initiate localized enzymatic reactions. In parallel, we constructed pHluorin expression plasmids encoding ratiometric fluorescent reporters, incorporating appropriate RNA-binding modules to enable condensate association.(Figure X.) A separate cytoplasmic pHluorin reporter was also prepared as a reference for comparison.</p>
+<p><strong>Wet 4:</strong> Construct RNA nanostar variants with different structural stabilization strategies, including the original scaffold, a terminally capped variant, and an extended-duplex variant.</p>
+<h4 class="experiment-step"><span>4.2.3</span> Test</h4>
+<p>In Model 3, parameter sensitivity analysis is performed across assumed aptamer, scaffold, and reaction inputs to determine appropriate simulation step sizes. Predicted encounter outcomes and computational demands are then compared between the whole-cell and reflective-boundary models. To assess scaffold persistence experimentally, residual transcription is halted by inducer withdrawal and glucose repression, with complete shut-off confirmed by qRT-PCR. Time-lapse fluorescence microscopy then tracks condensate decay alongside photobleaching and viability controls to extract first-order half-lives. Complementary time-course assays across sequence and multimer-size combinations measure intact RNA retention, condensate size, and capture activity over time, using held-out designs excluded from training and calibration to evaluate Model 4 predictions.</p>
+<p>To evaluate protein enrichment, RNA condensates are first induced to steady state before initiating target protein expression. Single-cell time-lapse imaging then quantifies protein fluorescence partitioning inside versus outside the condensates to determine steady-state partition coefficients and apparent capture rates. Fluorescence recovery after photobleaching (FRAP) and reversible condensate dissolution are conducted alongside these measurements to distinguish reversible aptamer-mediated capture from irreversible protein precipitation.</p>
+<p>For local pH characterization, fluorescence microscopy first verifies selective enrichment of recruited proteins relative to controls lacking cognate aptamer interactions, as well as spatial separation between condensate-associated and cytoplasmic pHluorin signals. Calibrated dual-excitation ratiometric measurements then compare local pH inside and outside the condensates, and between condensates with and without recruited pH-regulating proteins, to separate protein-driven pH regulation from intrinsic scaffold effects.</p>
+<h4 class="experiment-step"><span>4.2.4</span> Learn</h4>
+<p>Sensitivity sweeps and boundary comparisons in Model 3 fix the simulation step size, clarify whether pre-computed predictions can be generated ahead of experimental data handoff, and determine the final diffusion simulation scheme. Comparing measured condensate half-lives and multimer decay trajectories with Model 4 predictions identifies which structural modifications contribute most to intracellular persistence and refines model assumptions linking sequence, multimer size, stability, and growth dilution. If the longest half-life falls short of the time required for target protein synthesis, scaffold reinforcement is iterated; once the lifetime threshold is met, updated predictions guide the selection of large, degradation-resistant designs as the chassis for the protein production module and define the upper bound of its operating time window.</p>
+<p>Relating steady-state partitioning to aptamer copy number yields an effective in vivo binding affinity whose deviation from in vitro affinity indicates whether RNA network shielding restricts spatial accessibility. In parallel, kinetic trends across affinity, condensate density, and expression rate distinguish binding-limited, diffusive-entry-limited, and supply-limited regimes. Together, these diagnostics guide targeted revisions for the next iteration, such as lengthening nanostar arms or lowering valency to reduce mesh hindrance, increasing aptamer affinity or copy number, or adjusting expression conditions to avoid aggregation.</p>
+<p>Finally, ratiometric pH measurements will determine whether localized enzymatic activity can generate a measurable pH shift within intracellular RNA condensates. If no significant difference is observed, subsequent designs will explore alternative pH-modulating enzymes, modified aptamer-mediated recruitment strategies, or adjustments to scaffold composition to improve local pH regulation. If a reproducible pH shift is achieved, further experiments will evaluate its stability and effects on pH-sensitive enzymatic reactions before advancing to full-system validation in E. coli in Cycle 3.</p>
+<h3 class="cycle-heading"><span class="cycle-number">Cycle 3</span><span>Application Validation</span></h3>
+<p>Biosensing, and Regulation</p>
+<h4 class="experiment-step"><span>4.3.1</span> Design</h4>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-20-2.png"><img src="assets/images/proposal/page-20-2.png" alt="Fluoride-binding riboswitch aptamer (PDB 4ENC)." loading="lazy"></a><figcaption>Fluoride-binding riboswitch aptamer (PDB 4ENC).</figcaption></figure>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-20-1.png"><img src="assets/images/proposal/page-20-1.png" alt="Mango-III (A10U) bound to TO1-biotin (PDB 6E8U)." loading="lazy"></a><figcaption>Mango-III (A10U) bound to TO1-biotin (PDB 6E8U).</figcaption></figure>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-19-1.png"><img src="assets/images/proposal/page-19-1.png" alt="Crystal structure of engineered paraoxonase 1 (PON1 G2E6, PDB 1V04)." loading="lazy"></a><figcaption>Crystal structure of engineered paraoxonase 1 (PON1 G2E6, PDB 1V04).</figcaption></figure>
+<p>Building on the RNA condensate engineering toolkit established in the preceding cycles, this cycle aims to investigate whether spatial organization and local microenvironment engineering can provide functional advantages across three representative applications.</p>
+<p>The three applications were chosen because each poses a different kind of constraint that cannot be relieved by increasing the abundance of the same component. Bioproduction requires a chemical environment that the cytoplasm does not provide; biosensing requires discrimination between signal and background rather than greater brightness; regulation requires selectivity toward one transcript rather than higher nuclease activity. Each arm therefore carries a matched-abundance comparator, so that any gain can be attributed to localization rather than to dose.</p>
+<h5 class="proposal-subtitle">A. Bioproduction ― Local pH Engineering</h5>
+<p>Select ePON1-mediated GVL production as a representative biocatalytic application. Design RNA condensates capable of establishing a locally favourable pH environment while maintaining normal cytoplasmic conditions. Incorporate protein-recruiting elements to localize ePON1 within the condensates. Investigate whether local pH regulation and enzyme recruitment can improve catalytic performance. Working hypothesis: a condensate that lowers its internal pH towards 6.0 will increase GVL formation beyond what the same amount of ePON1 achieves when dispersed. Assumption to be tested first: that the pH dependence of GVL formation reflects the environment of the enzyme, rather than the protonation state of the substrate during uptake. If the latter dominates, no cytoplasmic condensate can reproduce the whole-cell effect and the arm will be redefined. Success criterion: a dense-phase ΔpH of at least 1.0 unit relative to the cytoplasm, together with a GVL titre at least 1.5-fold that of the matched-abundance dispersed strain.</p>
+<p>Figure X. Crystal structure of engineered paraoxonase 1 (PON1 G2E6, PDB ID: 1V04), showing its characteristic six-bladed β-propeller architecture and central calcium-binding site. This structure serves as a reference for the target ePON1 variant G3C9.</p>
+<h5 class="proposal-subtitle">B. Biosensing ― Spatial Organization of RNA Biosensors</h5>
+<p>Select the fluoride-responsive FluorMango sensor as a representative RNA biosensor. Design FluorMango-integrated RNA condensates while preserving sensor folding and target responsiveness. Explore whether spatial organization can improve signal contrast and detection sensitivity. Design dispersed sensor controls to distinguish the effects of condensation from those of sensor abundance. Working hypothesis: spatial organization improves signal contrast at low target concentrations without increasing sensor abundance. Success criterion: signal-to-background at least twice that of the dispersed sensor at matched abundance, together with a lower limit of detection. An increase in brightness without an increase in contrast is not counted as a gain. Figure X. Crystal structures of the two functional RNA aptamer modules of FluorMango. Left: Mango-III (A10U) fluorogenic aptamer bound to TO1-biotin (PDB ID: 6E8U). Right: fluoride-binding riboswitch aptamer (PDB ID: 4ENC), responsible for specific fluoride recognition.</p>
+<h5 class="proposal-subtitle">C. Regulation ― Targeted Post-transcriptional Regulation</h5>
+<p>Use targeted mRNA degradation as a representative regulatory application. Design RNA condensates capable of co-recruiting a selected reporter mRNA and RNase E. Investigate whether spatial co-localization can alter target mRNA stability and protein output. Consider regulatory selectivity, non-target effects, and RNA scaffold integrity. Working hypothesis: co-recruitment of RNase E and a target mRNA accelerates decay of that mRNA without affecting non-target transcripts. Success criterion: target mRNA half-life reduced by at least 50%, a corresponding decrease in protein output, and less than 20% change in the abundance of non-target transcripts.</p>
+<h4 class="experiment-step"><span>4.3.2</span> Build</h4>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-21-2.png"><img src="assets/images/proposal/page-21-2.png" alt="Dual-plasmid bioproduction system, companion vector map from the proposal." loading="lazy"></a><figcaption>Dual-plasmid bioproduction system, companion vector map from the proposal.</figcaption></figure>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-21-1.png"><img src="assets/images/proposal/page-21-1.png" alt="Dual-plasmid bioproduction system, vector map from the proposal." loading="lazy"></a><figcaption>Dual-plasmid bioproduction system, vector map from the proposal.</figcaption></figure>
+<p>Modules are distributed across compatible replicons (pET, pBAD and pACYC) with distinct inducers, or integrated into the chromosome where co-expression from three plasmids proves unstable.</p>
+<h5 class="proposal-subtitle">A. Bioproduction</h5>
+<p>Construct RNA condensates containing the pH-modulating and enzyme-recruiting elements selected from previous engineering cycles. Construct the corresponding ePON1 expression system (Figure X.). Figure X. Dual-plasmid expression system for bioproduction. The pET23a-based vector (left) enables RNA nanostar expression, while the pCDFDuet-1 vector (right) serves as the backbone for ePON1 expression, allowing their co-expression in E. coli BL21(DE3).</p>
+<h5 class="proposal-subtitle">B. Biosensing</h5>
+<p>Construct RNA nanostars incorporating the FluorMango sensor. Construct corresponding non-condensing FluorMango variants and target-insensitive controls.</p>
+<h5 class="proposal-subtitle">C. Regulation</h5>
+<p>Construct RNA nanostars containing target mRNA recognition and RNase E recruitment elements. Construct the corresponding RNase E expression and reporter systems, using the same reporter promoter across all constructs. Establish controls lacking individual recruitment elements or condensation capability.</p>
+<h4 class="experiment-step"><span>4.3.3</span> Test</h4>
+<h5 class="proposal-subtitle">A. Bioproduction</h5>
+<p>The expression and solubility of ePON1 will be evaluated by SDS-PAGE, followed by Western blot to confirm protein identity and abundance. The functionality of the expressed enzyme will be assessed by quantifying GVL formation from 4-HV using gas chromatography. Enzyme expression and catalytic performance will be compared between the conventional expression system and the engineered RNA condensate system.</p>
+<h5 class="proposal-subtitle">B. Biosensing</h5>
+<p>FluorMango expression will first be quantified by RT-qPCR to ensure comparable RNA abundance between the condensate-forming and non-condensing groups. Following fluoride addition in the presence of TO1-biotin, fluorescence intensity will be measured across different fluoride concentrations. Fluorescence responses and signal-to-background ratios will be compared between the two groups to evaluate whether RNA condensation improves biosensing performance.</p>
+<h5 class="proposal-subtitle">C. Regulation</h5>
+<p>Condensate formation and the co-localization of RNase E and reporter mRNA will be examined by fluorescence microscopy. RT-qPCR will be used to evaluate changes in target mRNA abundance and stability. Condensate-forming and non-condensing systems will be compared to evaluate regulatory performance. Representative non-target transcripts and RNA scaffold integrity will also be examined to assess regulatory selectivity and scaffold stability.</p>
+<h4 class="experiment-step"><span>4.3.4</span> Learn</h4>
+<h5 class="proposal-subtitle">A. Bioproduction</h5>
+<p>The expression, solubility, and catalytic activity of ePON1 will be evaluated to determine whether the engineered RNA condensate system supports functional enzyme production. Differences between the condensate-based and conventional expression systems will inform further optimization of protein recruitment and local microenvironment engineering.</p>
+<h5 class="proposal-subtitle">B. Biosensing</h5>
+<p>The fluorescence responses of condensate-forming and non-condensing FluorMango systems will be compared to determine whether spatial organization improves biosensing performance. The results will guide further optimization of sensor integration, condensate organization, and target accessibility.</p>
+<h5 class="proposal-subtitle">C. Regulation</h5>
+<p>Changes in target mRNA stability and reporter protein abundance will be analyzed to evaluate the effectiveness of condensate-mediated regulation. Effects on non-target transcripts and scaffold integrity will inform further refinement of molecular recruitment and regulatory selectivity.</p>
+
+
+
+
+</div>
+</section>
+        <section class="panel spread" id="results">
+            <div class="wrap pair">
+                <div><h2>Results</h2><p>The proposal describes planned readouts and criteria for evaluating performance.</p><p>Verified measurements and figures are pending.</p></div>
+                <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/wetlab-results.webp"><img src="assets/images/ink/wetlab-results.webp" width="714" height="533" alt="Concept illustration of a microscope slide, not an experimental result." loading="lazy"></a>
+                    <figcaption>Concept illustration of a microscope slide, not an experimental result.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="panel spread" id="parts">
+<div class="wrap proposal-copy"><h2>Parts</h2>
+<p>The proposal describes RNA nanostar expression vectors, aptamer modules, and ratiometric reporters. The vector map below documents the scaffold expression construct.</p><figure><a class="figure-zoom" href="assets/images/proposal/page-12-1.png"><img src="assets/images/proposal/page-12-1.png" alt="pET23a-based RNA nanostar expression vector map." loading="lazy"></a><figcaption>pET23a-based RNA nanostar expression vector map.</figcaption></figure>
+</div>
+</section>
+    </main>
+    <footer><div class="wrap footer-grid">
+        <div><h2>Programmable RNA Condensates</h2><p>iGEM project Wiki</p></div>
+        <div><h2>Explore</h2><div class="footer-links">
+            <a href="project.html" aria-label="Project">Project</a>
+            <a href="wetlab.html" aria-label="Wetlab">Wetlab</a>
+            <a href="hp.html" aria-label="Human Practices">Human Practices</a>
+            <a href="team.html" aria-label="Team">Team</a>
+        </div></div>
+        <div><h2>Project status</h2><p>Proposal stage</p></div>
+    </div><p class="wrap colophon">iGEM Wiki</p></footer>
+    <dialog class="figure-dialog" aria-label="Expanded figure">
+        <form method="dialog"><button type="submit" aria-label="Close expanded figure" autofocus>×</button></form>
+        <img alt="">
+        <p></p>
+    </dialog>
+</body>
+</html>

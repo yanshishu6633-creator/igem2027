@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Programmable RNA Condensates | iGEM Wiki</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+    <script src="assets/animations/starx-intro.js" defer></script>
+    <script src="js/home-scenes.js" defer></script>
+    <script src="js/rna-opening.js" defer></script>
+</head>
+<body class="home">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 cursor-pointer group">
+                    <span class="text-2xl font-bold tracking-widest text-white group-hover:text-accent transition-all duration-300 ">
+                        StarX
+                    </span>
+                </a>
+
+                <!-- 桌面菜单 -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-accent " aria-current="page">Home</a>
+                        <a href="project.html" class="nav-link ">Project</a>
+                        <div class="dropdown-container">
+                            <a href="wetlab.html" class="nav-link">Wetlab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="wetlab.html#experiments">Experiments</a>
+                                <a href="wetlab.html#results">Results</a>
+                                <a href="wetlab.html#parts">Parts</a>
+                            </div>
+                        </div>
+                        <div class="dropdown-container">
+                            <a href="drylab.html" class="nav-link">Dry Lab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="drylab.html#model">Model</a>
+                                <a href="drylab.html#software">Software</a>
+                            </div>
+                        </div>
+                        <div class="dropdown-container">
+                            <a href="hp.html" class="nav-link">Human Practices <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="hp.html#engagement">Stakeholder Engagement</a>
+                                <a href="hp.html#values">Community Values</a>
+                                <a href="hp.html#ethics">Ethics</a>
+                                <a href="hp.html#sustainability">Sustainability and Education</a>
+                            </div>
+                        </div>
+                        <a href="team.html" class="nav-link ">Team</a>
+                        <a href="award.html" class="nav-link ">Awards</a>
+                    </div>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-primary-light transition-colors">
+                        <span class="hamburger" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary/95 backdrop-blur-md border-b border-accent/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent transition-colors" aria-current="page">Home</a>
+                <a href="project.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent transition-colors">Project</a>
+                <a href="wetlab.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent transition-colors">Wetlab</a>
+                <details class="mobile-lab">
+                    <summary>Dry Lab</summary>
+                    <a href="drylab.html#model">Model</a>
+                    <a href="drylab.html#software">Software</a>
+                </details>
+                <details class="mobile-lab">
+                    <summary>Human Practices</summary>
+                    <a href="hp.html#engagement">Stakeholder Engagement</a>
+                    <a href="hp.html#values">Community Values</a>
+                    <a href="hp.html#ethics">Ethics</a>
+                    <a href="hp.html#sustainability">Sustainability and Education</a>
+                </details>
+                <a href="team.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent transition-colors">Team</a>
+                <a href="award.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent transition-colors">Awards</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <div class="ink-scroll">
+            <div class="ink-scroll-stage">
+                <header class="hero panel starx-hero">
+        <div class="starx-hero-scene" aria-hidden="true">
+            <div class="starx-hero-art"></div>
+            <div class="starx-hero-light"></div>
+        </div>
+        <div class="hero-inner">
+            <div><h1>Star<span id="starx-title-x">X</span></h1><p>Programmable RNA condensates for bioproduction, biosensing, and gene regulation.</p><div class="actions"><a class="paper-button" href="project.html" aria-label="Project">Explore the project</a><a class="paper-button" href="team.html" aria-label="Team">Meet the team</a></div></div>
+        </div>
+    </header>
+                <div class="ink-scroll-reveal">
+                    <img src="assets/images/starx-ink-scene.webp" width="1672" height="941" alt="Dark ink-wash illustration of RNA condensates and scattered red target molecules.">
+                </div>
+                <canvas aria-hidden="true"></canvas>
+            </div>
+        </div>
+
+        <section class="panel spread" id="why-compartmentalize"><div class="wrap pair"><div><h2>Why compartmentalize?</h2><p>Escherichia coli is a versatile production host, but its cytoplasm can be unsuitable for folding some proteins.</p></div><figure class="home-illustration">
+    <a class="figure-zoom" href="assets/images/starx-compartmentalization.webp"><span class="compartment-art"><img src="assets/images/starx-compartmentalization.webp" alt="Dispersed molecules and locally enriched molecules in the same cellular environment." loading="lazy"></span></a>
+    <figcaption>Dispersed molecules and locally enriched molecules in the same cellular environment.</figcaption>
+</figure></div></section>
+        <section class="panel spread" id="programmable-scaffold"><div class="wrap pair"><figure class="home-illustration">
+    <a class="figure-zoom" href="assets/images/starx-programmable-scaffold.webp"><span class="compartment-art"><img src="assets/images/starx-programmable-scaffold.webp" alt="Conceptual four-arm RNA nanostar with four stem-loops and a recruited molecular target." loading="lazy"></span></a>
+    <figcaption>Conceptual four-arm RNA nanostar with four stem-loops and a recruited molecular target.</figcaption>
+</figure><div class="paper-copy"><h2>A programmable scaffold</h2><p>RNA nanostars can form membraneless compartments. Aptamers give those compartments a way to selectively recruit molecular targets.</p><a class="paper-button" href="project.html" aria-label="Project">Read the project description</a></div></div></section>
+        <section class="panel spread" id="engineering-plan"><div class="wrap"><h2>Engineering plan</h2><p>Three engineering cycles connect assembly, characterization, and integration.</p>
+            <figure class="starx-intro">
+                <canvas id="starx-canvas" width="1440" height="900" role="img" aria-label="Three-dimensional RNA nanostar assembly and a comparison of dispersed and recruited molecules.">Conceptual illustration of StarX RNA condensates.</canvas>
+                <figcaption><button id="starx-replay" type="button">Play animation</button></figcaption>
+            </figure>
+            <div class="cards"><article class="card"><h3>Assembly</h3><p>Establish intracellular condensate formation and track its development over time.</p></article><article class="card"><h3>Functional characterization</h3><p>Assess stability, selective enrichment, and the feasibility of local pH control.</p></article><article class="card"><h3>Application Validation</h3><p>Evaluate three application paths in parallel: bioproduction, biosensing, and regulation.</p></article></div><a class="paper-button" href="project.html#engineering" aria-label="Engineering">Explore the engineering cycles</a></div></section>
+        <section class="panel spread"><div class="wrap"><h2>Potential impact</h2><div class="cards"><article class="card"><h3>Scientific research</h3><p>Use a shared scaffold to study how molecular localization affects cellular reactions.</p></article><article class="card"><h3>Potential applications</h3><p>Explore uses in contaminant sensing and biomanufacturing.</p></article></div><a class="paper-button" href="team.html" aria-label="Team">Meet the team</a></div></section>
+    </main>
+    <footer><div class="wrap footer-grid">
+        <div><h2>Programmable RNA Condensates</h2><p>iGEM project Wiki</p></div>
+        <div><h2>Explore</h2><div class="footer-links">
+            <a href="project.html" aria-label="Project">Project</a>
+            <a href="wetlab.html" aria-label="Wetlab">Wetlab</a>
+            <a href="hp.html" aria-label="Human Practices">Human Practices</a>
+            <a href="team.html" aria-label="Team">Team</a>
+        </div></div>
+        <div><h2>Project status</h2><p>Proposal stage</p></div>
+    </div><p class="wrap colophon">iGEM Wiki</p></footer>
+    <dialog class="figure-dialog" aria-label="Expanded figure">
+        <form method="dialog"><button type="submit" aria-label="Close expanded figure" autofocus>×</button></form>
+        <img alt="">
+        <p></p>
+    </dialog>
+    <div id="rna-opening" hidden>
+        <video muted playsinline preload="none" data-src="assets/animations/starx-rna-opening.webm"
+            aria-label="Three-dimensional ink-wash animation of a four-arm RNA nanostar assembling and rotating in depth."></video>
+        <canvas aria-hidden="true"></canvas>
+        <button type="button">Skip intro</button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project | iGEM Wiki</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+</head>
+<body class="inner">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-primary/90 backdrop-blur-md border-b border-accent/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 cursor-pointer group">
+                    <span class="text-2xl font-bold tracking-widest text-white group-hover:text-accent transition-colors">
+                        StarX
+                    </span>
+                </a>
+
+                <!-- 桌面菜单 -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link">Home</a>
+                        
+                        <!-- Project 下拉菜单（当前页面高亮） -->
+                        <div class="relative group dropdown-container">
+                            <a href="project.html" class="nav-link flex items-center gap-1 text-accent" aria-current="page">Project <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="#description" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Description</a>
+                                <a href="#engineering" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Engineering</a>
+                                <a href="#safety" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Safety</a>
+                            </div>
+                        </div>
+
+                        <!-- Wetlab 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="#" class="nav-link flex items-center gap-1">Wetlab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="wetlab.html#experiments" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Experiments</a>
+                                <a href="wetlab.html#results" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Results</a>
+                                <a href="wetlab.html#parts" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Parts</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-container">
+                            <a href="drylab.html" class="nav-link">Dry Lab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="drylab.html#model">Model</a>
+                                <a href="drylab.html#software">Software</a>
+                            </div>
+                        </div>
+                        <!-- Human Practices 页面 -->
+                        <div class="dropdown-container">
+                            <a href="hp.html" class="nav-link">Human Practices <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="hp.html#engagement">Stakeholder Engagement</a>
+                                <a href="hp.html#values">Community Values</a>
+                                <a href="hp.html#ethics">Ethics</a>
+                                <a href="hp.html#sustainability">Sustainability and Education</a>
+                            </div>
+                        </div>
+
+                        <!-- Team 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="team.html#members" class="nav-link flex items-center gap-1">Team <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="team.html#members" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Members</a>
+                                <a href="team.html#timeline" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Timeline</a>
+                                <a href="team.html#attributions" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Attributions</a>
+                            </div>
+                        </div>
+
+                        <!-- Award 页面 -->
+                        <a href="award.html" class="nav-link">Awards</a>
+                    </div>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-primary-light">
+                        <span class="hamburger" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-b border-accent/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent">Home</a>
+                <a href="#description" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Description</a>
+                <a href="#engineering" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Engineering</a>
+                <a href="#safety" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Safety</a>
+                <a href="wetlab.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Wetlab</a>
+                <details class="mobile-lab">
+                    <summary>Dry Lab</summary>
+                    <a href="drylab.html#model">Model</a>
+                    <a href="drylab.html#software">Software</a>
+                </details>
+                <details class="mobile-lab">
+                    <summary>Human Practices</summary>
+                    <a href="hp.html#engagement">Stakeholder Engagement</a>
+                    <a href="hp.html#values">Community Values</a>
+                    <a href="hp.html#ethics">Ethics</a>
+                    <a href="hp.html#sustainability">Sustainability and Education</a>
+                </details>
+                <a href="team.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Team</a>
+                <a href="award.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Awards</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="hero panel">
+        <div class="hero-inner">
+            <div><h1>Project</h1><p>Develop a modular toolkit for constructing and functionalizing programmable RNA condensates.</p><div class="actions"><a class="paper-button" href="#description" aria-label="Description">Description</a><a class="paper-button" href="#engineering" aria-label="Engineering">Engineering</a><a class="paper-button" href="#safety" aria-label="Safety">Safety</a></div></div>
+            <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/project-cover.webp"><img src="assets/images/ink/project-cover.webp" width="714" height="533" alt="Concept illustration of a four-arm RNA nanostar inside a condensate." loading="eager"></a>
+                    <figcaption>Concept illustration of a four-arm RNA nanostar inside a condensate.</figcaption>
+                </figure>
+        </div>
+    </header>
+        
+        <section class="panel spread" id="description">
+<div class="wrap proposal-copy"><h2 class="cycle-heading">Project Description</h2>
+<h3 class="experiment-step">Research Background</h3>
+<p>Spatial organization is fundamental to cellular functions, as biological processes depend not only on molecular abundance and activity but also on the spatial distribution and interactions of biomolecules. Although conventional synthetic biology approaches can regulate gene expression and molecular activity, precise control over intracellular spatial organization remains challenging. Naturally occurring biomolecular condensates provide an alternative means of organizing cellular processes without membrane enclosure by selectively concentrating biomolecules and influencing their local interactions (Banani et al., 2017). In 2009, Brangwynne et al. demonstrated the liquid-like properties of P granules, providing experimental evidence for the involvement of liquid‒liquid phase separation (LLPS) in cellular organization. These discoveries have opened new possibilities for engineering intracellular spatial organization through programmable synthetic condensates.</p>
+<p>Among the materials explored for constructing synthetic condensates, RNA is particularly attractive due to its genetically encodable nature, programmable base-pairing interactions, and structural diversity. RNA nanostars are branched RNA structures containing multiple arms that interact through sequence-specific kissing-loop (KL) interactions, enabling their self-assembly into condensates (Fabrini et al., 2024). The programmability of RNA sequences allows both assembly-driving interactions and functional elements, such as aptamers, to be incorporated into the same molecular scaffold. These properties make RNA nanostars promising building blocks for engineering condensates with customizable structural and molecular recruitment properties.</p>
+<p>Fabrini et al. (2024) demonstrated the formation of programmable RNA condensates and their capacity for selective molecular recruitment in synthetic systems. Ng et al. (2026) subsequently achieved intracellular RNA condensate formation and protein recruitment in Escherichia coli, providing a foundation for exploring their functional potential in living cells. In bioproduction, condensates may help address the mismatch between host-compatible conditions and enzyme-specific requirements, as exemplified by the acidic pH preference of ePON1-mediated γ-valerolactone (GVL) production (Lee et al., 2026). The ability of certain biomolecular condensates to sustain distinct local pH environments provides a basis for exploring this possibility (Ausserwöger et al., 2026). In biosensing, spatial organization of RNA-based sensors such as FluorMango may improve fluorescence contrast and potentially enhance detection sensitivity (Husser et al., 2023). In gene regulation, naturally occurring RNase E-associated condensates provide inspiration for investigating selective RNA recruitment and spatially organized post-transcriptional regulation (Al-Husini et al., 2020). These examples illustrate potential applications of engineered condensates rather than defining their functional boundaries.</p>
+<p>Despite these advances, several challenges remain, including intracellular RNA stability, reliable folding and assembly, compatibility between structural and functional elements, and the translation of molecular recruitment into measurable biological benefits. To address these challenges, we propose StarX, a modular RNA condensate-based toolkit for engineering intracellular spatial organization, using E. coli as the initial experimental host. Through computational modelling and experimental characterization, StarX aims to establish design principles connecting RNA sequence, condensate assembly, stability, molecular recruitment, and biological function. The proposed applications will serve as representative cases for evaluating its functional potential, while experimentally characterized designs and their limitations will contribute to a reusable design library supporting diverse research and practical applications in synthetic biology.</p>
+<p>Al-Husini, N., Tomares, D. T., Pfaffenberger, Z. J., Muthunayake, N. S., Samad, M. A., Zuo, T., Bitar, O., Aretakis, J. R., Bharmal, M.-H. M., Gega, A., Biteen, J. S., Childers, W. S., &amp; Schrader, J. M. (2020). BR-bodies provide selectively permeable condensates that stimulate mRNA decay and prevent release of decay intermediates. Molecular Cell, 78(4), 670‒682.e8. https://doi.org/10.1016/j.molcel.2020.04.001</p>
+<p>Ausserwöger, H., Scrutton, R., Fischer, C. M., Sneideris, T., Qian, D., de Csilléry, E., Baronaite, I., Saar, K. L., Białek, A. Z., Oeller, M., Krainer, G., Franzmann, T. M., Wittmann, S., Iglesias-Artola, J. M., Invernizzi, G., Hyman, A. A., Alberti, S., Lorenzen, N., &amp; Knowles, T. P. J. (2026). Biomolecular condensates sustain pH gradients at equilibrium through charge neutralization. Nature Chemistry, 18(2), 246‒257. https://doi.org/10.1038/s41557-025-02039-9</p>
+<p>Banani, S. F., Lee, H. O., Hyman, A. A., &amp; Rosen, M. K. (2017). Biomolecular condensates: Organizers of cellular biochemistry. Nature Reviews Molecular Cell Biology, 18(5), 285‒298. https://doi.org/10.1038/nrm.2017.7</p>
+<p>Brangwynne, C. P., Eckmann, C. R., Courson, D. S., Rybarska, A., Hoege, C., Gharakhani, J., Jülicher, F., &amp; Hyman, A. A. (2009). Germline P granules are liquid droplets that localize by controlled dissolution/condensation. Science, 324(5935), 1729‒1732. https://doi.org/10.1126/science.1172046</p>
+<p>Fabrini, G., Farag, N., Nuccio, S. P., Li, S., Stewart, J. M., Tang, A. A., McCoy, R., Owens, R. M., Rothemund, P. W. K., Franco, E., Di Antonio, M., &amp; Di Michele, L. (2024). Co-transcriptional production of programmable RNA condensates and synthetic organelles. Nature Nanotechnology, 19(11), 1665‒1673. https://doi.org/10.1038/s41565-024-01726-x</p>
+<p>Husser, C., Vuilleumier, S., &amp; Ryckelynck, M. (2023). FluorMango, an RNA-based fluorogenic biosensor for the direct and specific detection of fluoride. Small, 19(13), Article 2205232. https://doi.org/10.1002/smll.202205232 Lee, H.-S., Na, S., Jang, H., Oh, J., Jeong, G.-T., Park, Y.-T., &amp; Yeon, Y. J. (2026). Fully biocatalytic stereodivergent conversion of levulinic acid to enantiopure γ-valerolactone. Frontiers in Bioengineering and Biotechnology, 14, Article 1998859. https://doi.org/10.3389/fbioe.2026.1998859</p>
+<p>Ng, B., Fan, C., Dordevic, M., Knirsch, A., Malouf, L., Fabrini, G., Nuccio, S. P., Rubio-Sánchez, R., Christie, G., Takinoue, M., Cicuta, P., &amp; Di Michele, L. (2026). Expression of nano-engineered RNA organelles in bacteria. Nature Communications, 17, Article 2752. https://doi.org/10.1038/s41467-026-69336-w</p><h3 class="experiment-step">Research Objectives and Rationale</h3>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-03-1.png"><img src="assets/images/proposal/page-03-1.png" alt="StarX research objectives across three engineering cycles." loading="lazy"></a><figcaption>StarX research objectives across three engineering cycles.</figcaption></figure><p>Fig1. Three main cycles and their respective goals during the entire project</p>
+<h4 class="proposal-subtitle experiment-step">Cycle 1 ― Establishing an RNA Condensate Scaffold</h4>
+<p>Cycle 1 aims to establish a modular RNA nanostar scaffold that reproducibly forms condensates in E. coli. Branched RNA nanostars can assemble into membraneless compartments through multivalent base-pairing interactions between kissing loops. Previous studies have shown that nanostars with orthogonal kissing-loop sequences can form distinct condensates in vitro and in E. coli, and that embedded fluorogenic aptamers can be used to visualize them (Stewart et al., 2024 and Ng et al., 2026).</p>
+<p>We will first determine whether the scaffold forms reproducible condensates in our E. coli host. We will use a fluorogenic aptamer to visualize the scaffold and compare it with a non-assembling control to assess whether the observed structures depend on kissing-loop interactions. We will quantify condensate size, number per cell, and persistence over time, and assess whether two scaffold variants with orthogonal kissing loops remain spatially distinct when co-expressed. These measurements will provide a baseline for evaluating how the addition of a protein-binding aptamer and subsequent target recruitment affect the condensates in Cycle 2.</p>
+<p>The dry lab will first predict whether candidate nanostars fold as intended and whether their kissing loops are likely to interact selectively. The wet lab will then build and test the selected designs and controls, using fluorescence imaging to characterize condensate formation and assess how it varies with scaffold expression. The results will guide scaffold refinement and the selection of a reference design for Cycle 2.</p>
+<p>Ng, B., Fan, C., Dordevic, M., Knirsch, A., Malouf, L., Fabrini, G., Nuccio, S. P., Rubio-Sánchez, R., Christie, G., Takinoue, M., Cicuta, P., &amp; Di Michele, L. (2026). Expression of nano-engineered RNA organelles in bacteria. Nature Communications, 17(1), 2752. https://doi.org/10.1038/s41467-026-69336-w</p>
+<p>Stewart, J. M., Li, S., Tang, A. A., Klocke, M. A., Gobry, M. V., Fabrini, G., Di Michele, L., Rothemund, P. W. K., &amp; Franco, E. (2024). Modular RNA motifs for orthogonal phase separated compartments. Nature Communications, 15(1), 6244. https://doi.org/10.1038/s41467-024-50003-x</p>
+<h4 class="proposal-subtitle experiment-step">Cycle 2 ― Aptamer engineering and functional validation</h4>
+<p>Cycle 2 aims to functionalize the RNA condensates established in Cycle 1 by using aptamer domains carried by the nanostars to recruit a selected target protein. Aptamer-mediated protein recruitment has been demonstrated in both synthetic-cell systems and E. coli, supporting the feasibility of using this strategy to enrich selected molecules within RNA condensates. Such programmable enrichment could help control condensate composition and support the spatial organization of intracellular reactions and the development of artificial organelles (Fabrini et al., 2024).</p>
+<p>Recruitment may also change the condensate itself. The target protein becomes a new component of the condensate and may alter its molecular interactions and local environment. Previous studies have shown that changes in condensate composition can affect its size, morphology, material properties, and local pH (Cochard et al., 2022). Cycle 2 will therefore assess not only whether the target is enriched, but also whether recruitment affects condensate stability and its internal physicochemical environment.</p>
+<p>The dry-lab and wet-lab work will proceed as an iterative sequence. The dry lab will first screen candidate aptamers for the target protein, designing or modifying them if needed, and predict their binding properties and compatibility with the nanostar scaffold. The wet lab will build the corresponding aptamer-containing nanostars and controls, then test condensate assembly and target enrichment. These results will guide aptamer selection and refinement. Using validated designs, the dry lab will then predict how aptamer integration and target enrichment may affect condensate stability and the achievable and maintainable physicochemical environment, and propose scaffold modifications. The wet lab will construct and test these designs, measuring assembly, stability, and the selected local physicochemical property. The resulting data will be used to evaluate and update the models, guiding the next round of design.</p>
+<p>Cochard, A., Garcia-Jove Navarro, M., Piroska, L., Kashida, S., Kress, M., Weil, D., &amp; Gueroui, Z. (2022). RNA at the surface of phase-separated condensates impacts their size and number. Biophysical Journal, 121(9), 1675‒1690. https://doi.org/10.1016/j.bpj.2022.03.032</p>
+<p>Fabrini, G., Farag, N., Nuccio, S. P., Li, S., Stewart, J. M., Tang, A. A., McCoy, R., Owens, R. M., Rothemund, P. W. K., Franco, E., Di Antonio, M., &amp; Di Michele, L. (2024). Co-transcriptional production of programmable RNA condensates and synthetic organelles. Nature Nanotechnology, 19(11), 1665‒1673.https://doi.org/10.1038/s41565-024-01726-x</p>
+<h4 class="proposal-subtitle experiment-step">Cycle 3 ― Application Validation in Bioproduction, Biosensing, and Regulation</h4>
+<p>Figure X. Proposed applications of engineered RNA condensates in bioproduction, biosensing, and gene regulation. Engineered RNA condensates are designed to provide favourable local microenvironments for enzymatic reactions, enhance biosensing through spatial enrichment, and facilitate targeted gene regulation through selective molecular recruitment.</p>
+<p>This cycle will evaluate whether the RNA condensate toolkit can address competing requirements between a desired function and its surrounding cellular environment. Building on the preceding cycles, we will investigate bioproduction, biosensing, and regulation in parallel, using a representative example for each application.</p>
+<p>For bioproduction, GVL formation presents a mismatch between cellular pH homeostasis and reaction requirements. E. coli maintains its cytoplasm at approximately pH 7.2‒7.8, even under acidic external conditions (Wilks &amp; Slonczewski, 2007). In contrast, ePON1-containing reactions showed maximal GVL formation at pH 6.0 with purified enzyme and at an external pH of 5.5 in whole-cell assays (Lee et al., 2026). Maintaining normal cytoplasmic conditions may therefore be unfavourable for this reaction, whereas acidifying the entire cytoplasm could disrupt cellular function. Simply lowering the external pH does not necessarily resolve this mismatch because the cell actively maintains intracellular pH. We will investigate whether RNA condensates can establish a locally favourable pH around recruited ePON1 while preserving the surrounding cytoplasmic environment, thereby improving GVL production without requiring whole-cell acidification.</p>
+<p>For biosensing, the challenge is to distinguish weak target-dependent signals from background. FluorMango couples a fluoride-binding RNA domain to the Mango-III fluorescent aptamer through an engineered communication module, converting target recognition into fluorescence (Husser et al., 2023). However, increasing sensor abundance alone may increase both responsive and background signals rather than improve detection. We will investigate whether organizing fluoride-responsive sensors within RNA condensates can create a spatially distinguishable response at low target concentrations. Comparison with dispersed sensors at matched abundance will determine whether condensate localization improves signal contrast and detection sensitivity, rather than merely concentrating fluorescence. Target access and sensor responsiveness within the condensates will be evaluated rather than assumed.</p>
+<p>For regulation, the challenge is to influence a selected target without broadly disrupting other cellular processes. Post-transcriptional regulation will serve as a representative example: increasing an RNA-regulatory factor throughout the cell may affect multiple transcripts, whereas spatial recruitment could favour its interaction with a selected mRNA. Al-Husini et al. (2020) demonstrated that RNase E-associated BR-bodies in Caulobacter crescentus selectively enrich RNA substrates and promote their degradation. Inspired by this mechanism, we will investigate whether co-recruiting a reporter mRNA and RNase E into engineered RNA condensates in E. coli can alter target mRNA lifetime and protein output. The objective is to determine whether targeted spatial organization can provide regulatory selectivity while limiting effects on non-target RNAs and preserving scaffold integrity.</p>
+<p>Together, these applications will establish where local organization offers a functional advantage and where further engineering is required. Experimentally characterized designs, operating conditions, and limitations will be incorporated into the design library. Al-Husini, N., Tomares, D. T., Pfaffenberger, Z. J., Muthunayake, N. S., Samad, M. A., Zuo, T., Bitar, O., Aretakis, J. R., Bharmal, M.-H. M., Gega, A., Biteen, J. S., Childers, W. S., &amp; Schrader, J. M. (2020). BR-bodies provide selectively permeable condensates that stimulate mRNA decay and prevent release of decay intermediates. Molecular Cell, 78(4), 670‒682.e8. https://doi.org/10.1016/j.molcel.2020.04.001</p>
+<p>Husser, C., Vuilleumier, S., &amp; Ryckelynck, M. (2023). FluorMango, an RNA-based fluorogenic biosensor for the direct and specific detection of fluoride. Small, 19(13), Article 2205232. https://doi.org/10.1002/smll.202205232</p>
+<p>Lee, H.-S., Na, S., Jang, H., Oh, J., Jeong, G.-T., Park, Y.-T., &amp; Yeon, Y. J. (2026). Fully biocatalytic stereodivergent conversion of levulinic acid to enantiopure γ-valerolactone. Frontiers in Bioengineering and Biotechnology, 14, Article 1998859. https://doi.org/10.3389/fbioe.2026.1998859</p>
+<p>Wilks, J. C., &amp; Slonczewski, J. L. (2007). pH of the cytoplasm and periplasm of Escherichia coli: Rapid measurement by green fluorescent protein fluorimetry. Journal of Bacteriology, 189(15), 5601‒5607. https://doi.org/10.1128/JB.00615-07</p><figure><a class="figure-zoom" href="assets/images/proposal/page-05-1.png"><img src="assets/images/proposal/page-05-1.png" alt="Proposed applications in bioproduction, biosensing, and gene regulation." loading="lazy"></a><figcaption>Proposed applications in bioproduction, biosensing, and gene regulation.</figcaption></figure><h3 class="experiment-step">Potential Contribution and Impact</h3>
+<p>This project aims to develop a modular toolkit for constructing and functionalizing programmable RNA condensates. The toolkit will combine reusable scaffolds, molecular recognition modules, computational tools, and characterization methods, allowing users to adapt a shared condensate system to different research questions and applications.</p>
+<p>For scientific research, the toolkit could provide an experimental means of manipulating where selected molecules accumulate and examining how their localization affects function. Researchers could use it to investigate whether bringing reaction components together changes biochemical activity, whether retaining a regulatory molecule alters downstream responses, or how molecular exchange influences these effects. Reusing a common scaffold while changing selected modules would support more controlled comparisons between different designs. The accompanying models and measurement workflows would help researchers choose suitable configurations and interpret their results, making the toolkit useful for both testing biological hypotheses and developing new engineered systems.</p>
+<p>For society, the toolkit could support technologies that translate molecular recognition and spatial organization into useful outputs. For example, sensing modules could be developed to detect contaminants in water or food, while production modules could be evaluated for improving the manufacture of enzymes, chemicals, or other biological products. If successful, these applications could contribute to earlier identification of contamination or reduced resource consumption in manufacturing. These examples illustrate possible uses rather than define the toolkit’s limits. Providing reusable components and established characterization methods could also reduce the repeated development work needed to explore new applications, making it easier for laboratories and developers to address needs beyond those tested in this project.</p>
+</div>
+</section>
+        <section class="panel spread" id="engineering">
+<div class="wrap proposal-copy"><h2 class="cycle-heading">Engineering Cycles</h2>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-08-1.png"><img src="assets/images/proposal/page-08-1.png" alt="Overview of the StarX engineering workflow across three design–build–test–learn cycles." loading="lazy"></a><figcaption>Overview of the StarX engineering workflow across three design–build–test–learn cycles.</figcaption></figure><p>Explore the three design–build–test–learn cycles in <a href="wetlab.html#experiments">Wetlab</a> and the computational work in <a href="drylab.html#model">Dry Lab</a>.</p>
+</div>
+</section>
+        <section class="panel spread" id="safety">
+<div class="wrap proposal-copy"><h2 class="cycle-heading">Safety</h2>
+<p>The responsible research plan covers supervisor review of introduced functions, handling and waste treatment, and evaluation of environmental impact. See the <a href="hp.html#ethics">Human Practices ethics section</a> for the proposal text.</p>
+</div>
+</section>
+    <section class="panel spread" id="references"><div class="wrap proposal-copy"><h2 class="cycle-heading">References</h2><p>Kaur J, Kumar A, Kaur J. Strategies for optimization of heterologous protein expression in E. coli: Roadblocks and reinforcements. International Journal of Biological Macromolecules. 2018 Jan;106:803‒22. doi:10.1016/j.ijbiomac.2017.08.080</p>
+<p>İncir İ, Kaplan Ö. Escherichia coli as a versatile cell factory: Advances and challenges in recombinant protein production. Protein Expression and Purification. 2024 Jul;219:106463. doi:10.1016/j.pep.2024.106463</p>
+<p>Kadokura H, Beckwith J. Mechanisms of Oxidative Protein Folding in the Bacterial Cell Envelope. Antioxidants &amp; Redox Signaling. 2010 Oct;13(8):1231‒46. doi:10.1089/ars.2010.3187</p>
+<p>Baneyx, F., Mujacic, M. Recombinant protein folding and misfolding in Escherichia coli. Nat Biotechnol 22, 1399‒1408 (2004). https://doi.org/10.1038/nbt1029</p>
+<p>Fabrini G, Farag N, Nuccio SP, Li S, Stewart JM, Tang AA, et al. Co-transcriptional production of programmable RNA condensates and synthetic organelles. Nat Nanotechnol. 2024 Nov;19(11):1665‒73. doi:10.1038/s41565-024-01726-x</p>
+<p>Ng B, Fan C, Dordevic M, Knirsch A, Malouf L, Fabrini G, et al. Expression of nano-engineered RNA organelles in bacteria. Nat Commun. 2026 Feb 14;17(1):2752. doi:10.1038/s41467-026-69336-w</p>
+<p>Draper DE. RNA Folding: Thermodynamic and Molecular Descriptions of the Roles of Ions. Biophysical Journal. 2008 Dec;95(12):5489‒95. doi:10.1529/biophysj.108.131813</p></div></section>
+</main>
+    <footer><div class="wrap footer-grid">
+        <div><h2>Programmable RNA Condensates</h2><p>iGEM project Wiki</p></div>
+        <div><h2>Explore</h2><div class="footer-links">
+            <a href="project.html" aria-label="Project">Project</a>
+            <a href="wetlab.html" aria-label="Wetlab">Wetlab</a>
+            <a href="hp.html" aria-label="Human Practices">Human Practices</a>
+            <a href="team.html" aria-label="Team">Team</a>
+        </div></div>
+        <div><h2>Project status</h2><p>Proposal stage</p></div>
+    </div><p class="wrap colophon">iGEM Wiki</p></footer>
+    <dialog class="figure-dialog" aria-label="Expanded figure">
+        <form method="dialog"><button type="submit" aria-label="Close expanded figure" autofocus>×</button></form>
+        <img alt="">
+        <p></p>
+    </dialog>
+</body>
+</html>

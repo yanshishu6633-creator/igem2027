@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Awards | iGEM Wiki</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+</head>
+<body class="inner">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-primary/90 backdrop-blur-md border-b border-accent/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 cursor-pointer group">
+                    <span class="text-2xl font-bold tracking-widest text-white group-hover:text-accent transition-colors">
+                        StarX
+                    </span>
+                </a>
+
+                <!-- 桌面菜单 -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link">Home</a>
+                        
+                        <!-- Project 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="project.html" class="nav-link flex items-center gap-1">Project <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="project.html#description" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Description</a>
+                                <a href="project.html#engineering" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Engineering</a>
+                                <a href="project.html#safety" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Safety</a>
+                            </div>
+                        </div>
+
+                        <!-- Wetlab 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="wetlab.html" class="nav-link flex items-center gap-1">Wetlab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="wetlab.html#experiments" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Experiments</a>
+                                <a href="wetlab.html#results" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Results</a>
+                                <a href="wetlab.html#parts" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Parts</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-container">
+                            <a href="drylab.html" class="nav-link">Dry Lab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="drylab.html#model">Model</a>
+                                <a href="drylab.html#software">Software</a>
+                            </div>
+                        </div>
+                        <!-- Human Practices 页面 -->
+                        <div class="dropdown-container">
+                            <a href="hp.html" class="nav-link">Human Practices <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="hp.html#engagement">Stakeholder Engagement</a>
+                                <a href="hp.html#values">Community Values</a>
+                                <a href="hp.html#ethics">Ethics</a>
+                                <a href="hp.html#sustainability">Sustainability and Education</a>
+                            </div>
+                        </div>
+
+                        <!-- Team 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="team.html#members" class="nav-link flex items-center gap-1">Team <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="team.html#members" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Members</a>
+                                <a href="team.html#timeline" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Timeline</a>
+                                <a href="team.html#attributions" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Attributions</a>
+                            </div>
+                        </div>
+
+                        <!-- Award 页面（当前页面高亮） -->
+                        <a href="award.html" class="nav-link text-accent" aria-current="page">Awards</a>
+                    </div>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-primary-light">
+                        <span class="hamburger" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-b border-accent/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent">Home</a>
+                <a href="project.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Project</a>
+                <a href="wetlab.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Wetlab</a>
+                <details class="mobile-lab">
+                    <summary>Dry Lab</summary>
+                    <a href="drylab.html#model">Model</a>
+                    <a href="drylab.html#software">Software</a>
+                </details>
+                <details class="mobile-lab">
+                    <summary>Human Practices</summary>
+                    <a href="hp.html#engagement">Stakeholder Engagement</a>
+                    <a href="hp.html#values">Community Values</a>
+                    <a href="hp.html#ethics">Ethics</a>
+                    <a href="hp.html#sustainability">Sustainability and Education</a>
+                </details>
+                <a href="team.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Team</a>
+                <a href="#best-model" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Best Model</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="hero panel">
+        <div class="hero-inner">
+            <div><h1>Awards</h1><p>Award applications and supporting materials.</p><div class="actions"><a class="paper-button" href="#best-model" aria-label="Best model">Best Model</a><a class="paper-button" href="#best-composite-part" aria-label="Best composite part">Best Composite Part</a><a class="paper-button" href="#best-wiki" aria-label="Best wiki">Best Wiki</a><a class="paper-button" href="#other-awards" aria-label="Other awards">Other Awards</a></div></div>
+            <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/awards-cover.webp"><img src="assets/images/ink/awards-cover.webp" width="714" height="533" alt="Ink illustration of a ceremonial wreath on paper." loading="eager"></a>
+                    <figcaption>Ink illustration of a ceremonial wreath on paper.</figcaption>
+                </figure>
+        </div>
+    </header>
+        
+        <section class="panel spread" id="best-model">
+            <div class="wrap pair">
+                <div><h2>Best Model</h2><p>The proposal describes models for nanostar design, molecular encounters, and RNA persistence.</p><p>Model validation and award submission details are pending.</p></div>
+                <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/best-model.webp"><img src="assets/images/ink/best-model.webp" width="714" height="533" alt="Ink illustration of a molecular model above an open folio." loading="lazy"></a>
+                    <figcaption>Ink illustration of a molecular model above an open folio.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="panel spread" id="best-composite-part">
+            <div class="wrap pair">
+                <div><h2>Best Composite Part</h2><p>The proposal outlines modular scaffolds with molecular recognition and reporting components.</p><p>Part registration and supporting evidence are pending.</p></div>
+                <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/best-composite-part.webp"><img src="assets/images/ink/best-composite-part.webp" width="714" height="533" alt="Ink illustration of translucent modular components." loading="lazy"></a>
+                    <figcaption>Ink illustration of translucent modular components.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="panel spread" id="best-wiki">
+            <div class="wrap pair">
+                <div><h2>Best Wiki</h2><p>The Wiki documents the project design and planned evaluation.</p><p>Award submission details are pending.</p></div>
+                <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/best-wiki.webp"><img src="assets/images/ink/best-wiki.webp" width="714" height="533" alt="Ink illustration of an open illustrated publication." loading="lazy"></a>
+                    <figcaption>Ink illustration of an open illustrated publication.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="panel spread" id="other-awards">
+<div class="wrap proposal-copy"><h2>Integrated Human Practices and Education</h2>
+<p>Our LIRA SOP is developed to integrate human practices into the entire life cycle of this project. Via separating the whole year&#x27;s workload into four phases, we as well create four main objectives throughout the human practice course. We believe that with multiple rounds of communication between researchers, independent users, R&amp;D corporations, and factory production teams, we may receive crucial advices which could offer a turn-around opportunity for our projects. Moreover, early-stage study of the application of StarX has been doing in the past weeks</p>
+<p><strong>Bioproduction.</strong> For a team producing γ-valerolactone (GVL), the practical question is how much product it can recover from a batch. We propose to use ePON1 as a test case and compare GVL output with the team&#x27;s usual expression method. If a gain is reproducible across batches, we will ask process engineers whether it justifies the extra handling. <strong>Biosensing.</strong> A laboratory measuring fluoride needs to distinguish a weak signal from the fluorescence of a blank sample. We will compare the FluorMango RNA sensor inside and outside condensates at matched sensor abundance. The signal-to-background ratio and the lowest fluoride concentration that can be reliably detected will tell users whether the toolkit improves detection.</p>
+<p><strong>Gene regulation.</strong> A synthetic biology team may need to adjust one gene&#x27;s output while keeping the rest of a circuit stable. We will test this use case with a reporter and ask whether a change in its mRNA lifetime produces a measurable change in protein output. Tracking unrelated transcripts will help users judge how selective the effect is.</p>
+<p>After collecting experimental data, we will share the results back with corresponding stakeholders. Together we will evaluate practical performance, operating cost, scalability and safety concerns. We will also reflect on the limitations of our RNA condensate platform, such as RNA stability and context-dependent efficiency, and update our design in the next DBTL cycle. If validated successfully, we plan to standardize protocols and open-source our toolkit to lower the barrier for other groups.</p><p>See the <a href="hp.html#sustainability">Education and Outreach</a> section for the proposed education program.</p>
+</div>
+</section>
+    </main>
+    <footer><div class="wrap footer-grid">
+        <div><h2>Programmable RNA Condensates</h2><p>iGEM project Wiki</p></div>
+        <div><h2>Explore</h2><div class="footer-links">
+            <a href="project.html" aria-label="Project">Project</a>
+            <a href="wetlab.html" aria-label="Wetlab">Wetlab</a>
+            <a href="hp.html" aria-label="Human Practices">Human Practices</a>
+            <a href="team.html" aria-label="Team">Team</a>
+        </div></div>
+        <div><h2>Project status</h2><p>Proposal stage</p></div>
+    </div><p class="wrap colophon">iGEM Wiki</p></footer>
+    <dialog class="figure-dialog" aria-label="Expanded figure">
+        <form method="dialog"><button type="submit" aria-label="Close expanded figure" autofocus>×</button></form>
+        <img alt="">
+        <p></p>
+    </dialog>
+</body>
+</html>

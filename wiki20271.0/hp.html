@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Human Practices | iGEM Wiki</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/common.js" defer></script>
+</head>
+<body class="inner">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-primary/90 backdrop-blur-md border-b border-accent/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 cursor-pointer group">
+                    <span class="text-2xl font-bold tracking-widest text-white group-hover:text-accent transition-colors">
+                        StarX
+                    </span>
+                </a>
+
+                <!-- 桌面菜单 -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link">Home</a>
+                        
+                        <!-- Project 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="project.html" class="nav-link flex items-center gap-1">Project <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="project.html#description" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Description</a>
+                                <a href="project.html#engineering" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Engineering</a>
+                                <a href="project.html#safety" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Safety</a>
+                            </div>
+                        </div>
+
+                        <!-- Wetlab 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="wetlab.html" class="nav-link flex items-center gap-1">Wetlab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="wetlab.html#experiments" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Experiments</a>
+                                <a href="wetlab.html#results" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Results</a>
+                                <a href="wetlab.html#parts" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Parts</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-container">
+                            <a href="drylab.html" class="nav-link">Dry Lab <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="drylab.html#model">Model</a>
+                                <a href="drylab.html#software">Software</a>
+                            </div>
+                        </div>
+                        <!-- Human Practices 页面（当前页面高亮） -->
+                        <div class="dropdown-container">
+                            <a href="hp.html" class="nav-link" aria-current="page">Human Practices <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu">
+                                <a href="hp.html#engagement">Stakeholder Engagement</a>
+                                <a href="hp.html#values">Community Values</a>
+                                <a href="hp.html#ethics">Ethics</a>
+                                <a href="hp.html#sustainability">Sustainability and Education</a>
+                            </div>
+                        </div>
+
+                        <!-- Team 下拉菜单 -->
+                        <div class="relative group dropdown-container">
+                            <a href="team.html#members" class="nav-link flex items-center gap-1">Team <span class="chevron" aria-hidden="true"></span></a>
+                            <div class="dropdown-menu absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-primary-light border border-accent/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="team.html#members" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Members</a>
+                                <a href="team.html#timeline" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Timeline</a>
+                                <a href="team.html#attributions" class="block px-4 py-2 text-sm hover:text-accent hover:bg-white/5">Attributions</a>
+                            </div>
+                        </div>
+
+                        <!-- Award 页面 -->
+                        <a href="award.html" class="nav-link">Awards</a>
+                    </div>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-primary-light">
+                        <span class="hamburger" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary border-b border-accent/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-accent">Home</a>
+                <a href="project.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Project</a>
+                <a href="wetlab.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Wetlab</a>
+                <details class="mobile-lab">
+                    <summary>Dry Lab</summary>
+                    <a href="drylab.html#model">Model</a>
+                    <a href="drylab.html#software">Software</a>
+                </details>
+                <details class="mobile-lab">
+                    <summary>Human Practices</summary>
+                    <a href="#engagement">Stakeholder Engagement</a>
+                    <a href="#values">Community Values</a>
+                    <a href="#ethics">Ethics</a>
+                    <a href="#sustainability">Sustainability and Education</a>
+                </details>
+                <a href="team.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Team</a>
+                <a href="award.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-accent">Awards</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="hero panel">
+        <div class="hero-inner">
+            <div><h1>Human Practices</h1><p>Potential applications and questions for future engagement.</p><div class="actions"><a class="paper-button" href="#engagement" aria-label="Engagement">Stakeholder Engagement</a><a class="paper-button" href="#values" aria-label="Values">Community Values</a><a class="paper-button" href="#ethics" aria-label="Ethics">Ethics</a><a class="paper-button" href="#sustainability" aria-label="Sustainability">Sustainability</a></div></div>
+            <figure class="home-illustration">
+                    <a class="figure-zoom" href="assets/images/ink/human-practices.webp"><img src="assets/images/ink/human-practices.webp" width="714" height="533" alt="Ink illustration of people exchanging ideas around a table." loading="eager"></a>
+                    <figcaption>Ink illustration of people exchanging ideas around a table.</figcaption>
+                </figure>
+        </div>
+    </header>
+        
+        <section class="panel spread" id="engagement">
+<div class="wrap proposal-copy"><h2 class="cycle-heading">Stakeholder Engagement</h2>
+<h3 class="experiment-step">The Role of Human Practices in Shaping StarX</h3>
+<p>From the outset of StarX, HP members split into two groups to take part in discussions with the dry lab and wet lab teams. Dry lab explored which assumptions the team could examine through modelling. Wet lab considered which predicted changes the team could measure experimentally. This arrangement helped HP members understand how both teams approached the research and gave them a role in shaping the project from the beginning.</p>
+<p>The scientific idea behind StarX grew out of our interest in the local environment within condensates. Through our literature review, we learned that RNA nanostars can form condensates in E. coli and recruit specific proteins through aptamer binding. Different proteins require different pH and redox conditions for folding or catalysis. We therefore wanted to explore whether recruiting a target protein into a condensate could provide more favourable local conditions while preserving the environment of the surrounding cytoplasm.</p>
+<p>When we began looking for a concrete application of RNA nanostar condensates, we drew inspiration from dogmaOS, our university team’s previous iGEM project.</p>
+<p>Building on the previous team’s interest in the expression and folding of complex proteins, we initially considered using RNA nanostar condensates to create a local redox environment favourable for the folding of proteins with disulfide bonds. As our discussions progressed, we recognised that disulfide bond formation was one application of a broader idea. Changing where molecules accumulate within a cell could also influence enzyme reactions, sensor signals, and gene regulation. We therefore broadened the scope of our literature review.</p>
+<p>The team then formed three application groups, with HP members joining each to review the literature and explore potential uses. Across all three groups, HP members helped review the literature and compare how condensates might improve enzyme activity, sensor sensitivity, or the selectivity of gene regulation. Together, we identified three directions for StarX: bioproduction, biosensing, and gene regulation. We will investigate whether condensates can improve enzyme-catalysed reactions, make weak fluoride signals easier to distinguish from background, and increase the selectivity of gene regulation. Through their links with both labs, HP members brought questions from the application groups back to the modelling and experimental teams, connecting each proposed benefit to a prediction the dry lab could model and an outcome the wet lab could measure.</p><h3 class="experiment-step">LIRA and Stakeholder Selection</h3>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-24-1.png"><img src="assets/images/proposal/page-24-1.png" alt="StarX stakeholder engagement roadmap and LIRA framework." loading="lazy"></a><figcaption>StarX stakeholder engagement roadmap and LIRA framework.</figcaption></figure><p>We will ask process engineers, sensor developers and synthetic biologists what result would make them consider using StarX. We will record which design choice or performance measure changes after each conversation and ask the contributor whether the revision addresses their concern.</p>
+<h4 class="experiment-step">5.2.1 LIRA:  Our Standard Operating Procedure for Stakeholder Engagement</h4>
+<p>Within StarX’s Human Practices (HP) work, we use LIRA (Listen → Integrate → Refine → Assess) to run each round of stakeholder engagement. The procedure starts with understanding a problem in the stakeholder’s own workflow. We then decide what to change, document which feedback prompted the change, and return to stakeholders to check whether it helped. Any issues that remain open become questions for the next round. L ― Listen. Through interviews, observation, and trials, we learn where stakeholders encounter difficulties, how they address them today, and what evidence they would need to consider using StarX.</p>
+<p><strong>I ― Integrate.</strong> The HP team reviews stakeholder feedback with the dry lab and wet lab teams. Together, we decide what to prioritize, whether that means revisiting the target application, adjusting the evaluation criteria, or changing how users interact with the prototype.</p>
+<p><strong>R ― Refine.</strong> The responsible teams carry out the agreed changes to the plan, evaluation, or prototype. The HP team records which stakeholder feedback prompted each change.</p>
+<p><strong>A ― Assess.</strong> We bring the revised plan, findings, or prototype back to stakeholders for review or retesting. We ask what improved in their workflow and use any remaining issues to guide the next round of Listen.</p>
+<h4 class="experiment-step">5.2.2 Stakeholder Groups and Selection Rationale:  Who We Engage and Why</h4>
+<h4 class="proposal-subtitle experiment-step">Stakeholder Engagement Plan</h4>
+<p>StarX will engage four stakeholder groups at different points in the project, when their experience can inform a specific decision. The Human Practices (HP) team will use LIRA (Listen → Integrate → Refine → Assess) as the standard procedure for each round, documenting how stakeholder feedback shapes project changes and what follow-up reveals.</p>
+<h4 class="proposal-subtitle">Phase 1 · Research Laboratories</h4>
+<p><strong>Why this group.</strong> Early in the project, researchers and laboratory technicians can help determine which bottleneck is worth addressing first. This input will guide the choice of lead application and the criteria for assessing whether StarX could reduce repeated experiments and resource use.</p>
+<p><strong>LIRA.</strong> Interview laboratory teams → select a lead application → revise the validation plan → review it with researchers.</p>
+<h4 class="proposal-subtitle">Phase 2 · Independent Users</h4>
+<p><strong>Why this group.</strong> Once a prototype or sample data is available, first-time users with relevant experience can show whether someone outside the development team can complete a task using the materials provided.</p>
+<p><strong>LIRA.</strong> Observe an unaided trial → prioritize barriers → revise the prototype or instructions → retest independently.</p>
+<h4 class="proposal-subtitle">Phase 3 · Industry R&amp;D Teams</h4>
+<p><strong>Why this group.</strong> Once a lead module and initial data are available, industry R&amp;D teams can identify a specific decision the module might support. Their input will help StarX align its evaluation with a real R&amp;D task and focus further testing on the evidence that matters for that task.</p>
+<p><strong>LIRA.</strong> Identify an R&amp;D decision → agree on trial criteria → revise the trial plan → review it with R&amp;D staff.</p>
+<h4 class="proposal-subtitle">Phase 4 · Factory and Site Teams</h4>
+<p><strong>Why this group.</strong> After defining the trial task, frontline operators and quality control staff can assess whether it fits into routine work. Their input will help StarX identify practical conditions for use and revise operating instructions to address potential errors.</p>
+<p><strong>LIRA.</strong> Observe a live or simulated task → prioritize workflow barriers → revise operating instructions → review the changes with site staff.</p>
+<h4 class="experiment-step">5.2.3 Field SOP:  Quantifying Stakeholder Input through Standardized Interviews and Data Forms</h4>
+<p>Via studying previous outstanding Wikis, we have noticed that establishing a field SOP is profoundly necessary. Thus we have created a draft complete set of SOPs to guide every interview and social practice feedback collection.</p><figure><a class="figure-zoom" href="assets/images/proposal/page-26-1.png"><img src="assets/images/proposal/page-26-1.png" alt="Stakeholder interview form." loading="lazy"></a><figcaption>Stakeholder interview form.</figcaption></figure>
+<figure><a class="figure-zoom" href="assets/images/proposal/page-26-2.png"><img src="assets/images/proposal/page-26-2.png" alt="Independent trial feedback form." loading="lazy"></a><figcaption>Independent trial feedback form.</figcaption></figure>
+</div>
+</section>
+        <section class="panel spread" id="values">
+<div class="wrap proposal-copy"><h2 class="cycle-heading">Community Values</h2>
+<h3 class="experiment-step">Reflective and Responsive Practice</h3>
+<p>In designing StarX, we asked when organizing molecules inside a cell would make a difference to someone working outside our lab. For a laboratory monitoring fluoride in water, the value of a sensor depends on a practical decision: can an analyst confidently report a low reading, or does the sample need to be tested again? We plan to ask analysts which samples they routinely recheck and why. Their answers will guide the concentration range and sample types we use to compare condensed and dispersed FluorMango sensors at matched RNA abundance. If a brighter signal still leaves analysts uncertain about the same samples, we will reconsider where this design is useful. By sharing those findings alongside the conditions under which the sensor performs well, we aim to help other laboratories decide whether StarX fits their needs and what they should validate for their own targets.</p><p>We received initial feedback from the researchers on StarX. In follow-up discussions, we will ask laboratory staff how much time typically passes between the first and last fluoride reading in a batch. We also want to understand what an uncertain outcome means for the people who rely on it. In a community water monitoring environment, for example, a repeated test could mean another sampling trip or a longer wait for the person requesting the result. We will ask monitoring staff and sample suppliers what delays are most important to them. Their feedback will guide our choice of a Cycle 3 scaffold that keeps low fluoride samples distinguishable from voids through a realistic reading window. We will then share the results and a draft reporting note with participants to check whether it is clear when a reading can be interpreted and when it needs confirmation.</p>
+</div>
+</section>
+        <section class="panel spread" id="ethics">
+<div class="wrap proposal-copy"><h2 class="cycle-heading">Ethics</h2>
+<h3 class="experiment-step">Responsible Practice</h3>
+<p>To keep biological risk low, we will use E. coli BL21(DE3), a laboratory strain suitable for Level 1 Biosafety management, and limit our experiments to the laboratory. Before testing each engineered strain, we will review its introduced functions with our supervisor and confirm the appropriate procedures for crop management and waste treatment. These safeguards are also important for assessing StarX’s environmental impact. For the production of γ-valerolactone (GVL), we will compare StarX with the conventional expression by recording the culture materials, purification solvents, processing time, and residues generated per gram of recovered GVL at comparable purity. We will report any additional load along with performance gains, distinguish measured values from estimates, and limit our conclusions to the tested scale.This will give other laboratories the evidence they need to judge both the benefits of adopting StarX and the responsibilities they would take on.This comparison will help us assess whether StarX can contribute to SDG 12 by reducing material use and waste per gram of GVL recovered. BL21(D›E3) safety data sheet</p>
+</div>
+</section>
+        <section class="panel spread" id="sustainability">
+<div class="wrap proposal-copy"><h2 class="cycle-heading">Sustainability and Education</h2>
+<h3 class="experiment-step">Education and Outreach</h3>
+<h4 class="proposal-subtitle">I. Team Education Resources</h4>
+<h4 class="proposal-subtitle">Faculty &amp; Academic Support</h4>
+<p><strong>University-level Strategic Guidance:</strong> We maintain communication with Prof. Youmin Xi, Executive President of Xi’an Jiaotong-Liverpool University, who provides strategic guidance for our education programme.</p>
+<p><strong>Dedicated Education Advisorship:</strong> Prof. Xiaojun Zhang, Executive Dean of the Academy of Future Education, has formally agreed to serve as this year&#x27;s education advisor, providing professional guidance on curriculum framework design and activity development.</p>
+<p><strong>Potential Institutional Engagement:</strong> We also hope to establish communication with Prof. Christopher Goldring, the newly appointed Vice President of Xi’an Jiaotong-Liverpool University.</p>
+<h4 class="proposal-subtitle">Dual-track professional guidance:</h4>
+<p><strong>Scientific Supervision:</strong> Faculty members from the Academy of Life and Natural Sciences will support the review of scientific accuracy and content relevance.</p>
+<p><strong>Educational Design Guidance:</strong> Ms. Feifei Zhu, Ms. Xinyi Chen, and other education specialists will provide professional advice on curriculum development and activity design.</p>
+<p><strong>Team Heritage:</strong> We will build upon the educational experience of the 2026 XJTLU-China iGEM team, including 18 reusable educational toolkits and standardized activity SOPs. Off-campus Cooperative Partners</p>
+<p>Our existing and developing partnerships provide opportunities to engage learners across different educational and social settings:</p>
+<p><strong>Primary &amp; secondary schools:</strong> Suzhou Industrial Park Wenjing Experimental School, Xi&#x27;an Jiaotong-Liverpool Affiliated School, Overseas Chinese Academy of Concord Suzhou(OCAC)</p>
+<p><strong>Professional science institutions:</strong> Cold Spring Harbor Asia DNA Learning Center, XJTLU Library</p>
+<p><strong>Public cultural venues:</strong> Xinhua Bookstore, cultural creative spaces and Suzhou No.1 Silk Factory</p>
+<p><strong>Community &amp; welfare partners:</strong> Neighborhood communities, senior care centers, visually impaired public welfare organizations</p>
+<h4 class="proposal-subtitle">Platform &amp; Communication Resources</h4>
+<p><strong>Official learning portal:</strong> Dedicated synthetic biology column on XJTLU Learning Mall Premium for open resource sharing</p>
+<p><strong>Multi-platform media matrix:</strong> Operational experience on WeChat, Xiaohongshu, Douyin and Instagram</p>
+<p><strong>International network:</strong> Membership in SynEdu Global Alliance for cross-border education collaboration</p>
+<h4 class="proposal-subtitle">II. Education Strategy</h4>
+<h4 class="proposal-subtitle">Two Complementary Educational Pathways</h4>
+<h4 class="proposal-subtitle">Overall Framework</h4>
+<p>This year&#x27;s Education programme is developed around our RNA condensate-based artificial organelle project. We aim to establish two complementary educational pathways that connect scientific content with learners&#x27; different levels of knowledge and learning needs.</p>
+<h5 class="proposal-subtitle">Pathway 1: P.R.O.T.E.I.N. ― Scientific Content Pathway</h5>
+<p>This pathway defines what we teach. It organizes scientific content into a progressive learning sequence, covering fundamental concepts from microbial biology to RNA nanotechnology and biotechnology applications. By connecting these topics with our project, we aim to help learners understand the scientific principles behind RNA condensates and artificial organelles.</p>
+<h5 class="proposal-subtitle">Pathway 2: Learner Development Pathway</h5>
+<p>This pathway defines how we teach. Moving beyond conventional age-based education, it considers learners&#x27; existing scientific knowledge and learning needs to adapt the complexity, format, and depth of educational activities. This allows learners with different backgrounds to engage with scientific concepts at an appropriate level.</p>
+<h4 class="proposal-subtitle">Integration with Previous Educational Frameworks</h4>
+<p>Building upon the 2026 XJTLU-China team&#x27;s educational framework, including the Lifelong Learning Pathway, Reach‒Construct‒Dialogue‒Extend structure, and Multiple Intelligences-informed activity design, we aim to further adapt and develop these approaches for this year&#x27;s project.</p>
+<p>Together, the two pathways provide a structured approach to both scientific content development and learner engagement. Through systematic documentation and reusable educational resources, we hope to ensure continuity across iGEM generations and support wider adoption by future educators and teams.</p><figure class="education-partners-figure"><a class="figure-zoom" href="assets/images/proposal/page-29-1.jpg"><img src="assets/images/proposal/page-29-1.jpg" alt="Off-campus education partners identified in the proposal." loading="lazy"></a><figcaption>Off-campus education partners identified in the proposal.</figcaption></figure>
+</div>
+</section>
+    </main>
+    <footer><div class="wrap footer-grid">
+        <div><h2>Programmable RNA Condensates</h2><p>iGEM project Wiki</p></div>
+        <div><h2>Explore</h2><div class="footer-links">
+            <a href="project.html" aria-label="Project">Project</a>
+            <a href="wetlab.html" aria-label="Wetlab">Wetlab</a>
+            <a href="hp.html" aria-label="Human Practices">Human Practices</a>
+            <a href="team.html" aria-label="Team">Team</a>
+        </div></div>
+        <div><h2>Project status</h2><p>Proposal stage</p></div>
+    </div><p class="wrap colophon">iGEM Wiki</p></footer>
+    <dialog class="figure-dialog" aria-label="Expanded figure">
+        <form method="dialog"><button type="submit" aria-label="Close expanded figure" autofocus>×</button></form>
+        <img alt="">
+        <p></p>
+    </dialog>
+</body>
+</html>
